@@ -15,7 +15,7 @@ my_bot_ws/                  <- run colcon build here, never inside my_bot
 ├── build/ install/ log/    <- generated, safe to delete
 └── src/my_bot/             <- this repo
     ├── description/        <- URDF/xacro (robot.urdf.xacro is the main file)
-    ├── launch/             <- rsp.launch.py starts robot_state_publisher
+    ├── launch/             <- rsp.launch.py starts robot_state_publisher, launch_sim.launch.py adds Gazebo
     ├── config/             <- settings (empty for now)
     └── worlds/             <- Gazebo worlds
 ```
@@ -58,18 +58,19 @@ ros2 run robot_state_publisher robot_state_publisher --ros-args -p robot_descrip
 
 ## Status
 
-Update this section as things change. Last updated 2026-12-30.
+Update this section as things change. Last updated 2027-01-02.
 
 Done:
 - Workspace set up; the blank template builds and `rsp.launch.py` runs on Jazzy
 - `xacro` and `joint_state_publisher_gui` installed
 - Example arm written; joints and transforms checked from the command line
+- Real robot modelled in `description/` (chassis, wheels, caster, inertias)
+- `ros-jazzy-ros-gz` installed; `launch_sim.launch.py` spawns the robot in Gazebo and bridges `/clock`
 
 Now:
-- Working through the URDF video with the example arm in RViz
+- Working through the Gazebo videos; the robot spawns but can't drive yet
 
 Next:
-- Build the real robot in `description/` (chassis, wheels, caster), replacing the empty `base_link`
-- Before the Gazebo videos: run `sudo apt upgrade`, then install `ros-jazzy-ros-gz`,
-  `ros-jazzy-gz-ros2-control`, `ros-jazzy-ros2-control`, `ros-jazzy-ros2-controllers`,
-  `ros-jazzy-twist-mux` and `ros-jazzy-twist-stamper`
+- Make it drive (drive plugin or `ros2_control`)
+- Before the `ros2_control` videos: install `ros-jazzy-gz-ros2-control`, `ros-jazzy-ros2-control`,
+  `ros-jazzy-ros2-controllers`, `ros-jazzy-twist-mux` and `ros-jazzy-twist-stamper`
